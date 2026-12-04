@@ -1,9 +1,36 @@
 # Omnivas Architecture White Papers
 
-Technical architecture white papers for **Omnivas** — a client-first, edge-grounded AI platform (`Local → Edge → GPU`) built to reduce unnecessary reasoning-token consumption, improve deterministic verification, and support crypto-agile post-quantum security.
+Technical architecture white papers and reproducible token-overhead benchmarks for **Omnivas** — a client-first, edge-grounded AI platform (`Local → Edge → GPU`) built to reduce avoidable reasoning-token consumption, improve deterministic verification, and support crypto-agile post-quantum security.
 
 - **Live Platform:** [https://omnivas.ai](https://omnivas.ai)
 - **Omnivas Code:** [https://omnivas.ai/omnicode](https://omnivas.ai/omnicode)
+
+---
+
+## Verify It Yourself (Token-Overhead Benchmark)
+
+Modern reasoning LLMs routinely expend hundreds to thousands of input, hidden thinking, and output tokens on deterministic math and algebra prompts that require no GPU inference at all.
+
+You can test the exact 10-prompt suite in [`benchmarks/prompts.json`](./benchmarks/prompts.json) two ways:
+1. **Verify locally on [omnivas.ai](https://omnivas.ai):** Open browser DevTools → **Network** tab, paste any prompt below, and confirm **0 cloud LLM API requests** are made.
+2. **Measure your own cloud LLM API:** Run the zero-dependency script in [`benchmarks/measure_reasoning_tokens.mjs`](./benchmarks/measure_reasoning_tokens.mjs) with your own API key:
+
+```bash
+# Preview the 10-prompt deterministic suite (no API key required)
+node benchmarks/measure_reasoning_tokens.mjs --dry-run
+
+# Measure token usage on your own OpenAI, Gemini, or Anthropic API key
+OPENAI_API_KEY=sk-... node benchmarks/measure_reasoning_tokens.mjs --provider openai --model o3-mini
+GEMINI_API_KEY=AIza... node benchmarks/measure_reasoning_tokens.mjs --provider gemini --model gemini-2.5-pro
+ANTHROPIC_API_KEY=sk-... node benchmarks/measure_reasoning_tokens.mjs --provider anthropic --model claude-sonnet-4-20250514
+```
+
+| Category | Example Prompt | Expected Exact Answer | Cloud LLM API Calls (Omnivas Local Tier) |
+|----------|----------------|-----------------------|------------------------------------------|
+| Quadratic | `Solve 2x^2 + 5x - 3 = 0` | `x = 0.5, x = -3` | `0` (handled locally) |
+| Arithmetic | `Calculate (17 * 24) + (89 * 89)` | `8329` | `0` (handled locally) |
+| Linear | `Solve 4x + 12 = 36` | `x = 6` | `0` (handled locally) |
+| Open-ended | Essays, synthesis, multi-file reasoning | Escalated to Edge / GPU | Standard LLM inference |
 
 ---
 
@@ -51,4 +78,4 @@ User Prompt / Request
 
 ## Notice
 
-These papers are published for technical review, engineering evaluation, and reference. Omnivas architectures and methods described herein are subject to pending U.S. patent applications. All rights reserved.
+These papers and benchmark utilities are published for technical review, engineering evaluation, and reference. Omnivas architectures and methods described herein are subject to pending U.S. patent applications. All rights reserved.

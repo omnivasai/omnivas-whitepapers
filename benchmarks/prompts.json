@@ -1,0 +1,12 @@
+[
+  { "category": "Quadratic", "prompt": "Solve 2x^2 + 5x - 3 = 0", "expected": "x = 0.5, x = -3" },
+  { "category": "Quadratic", "prompt": "Solve x^2 - 7x + 12 = 0", "expected": "x = 4, x = 3" },
+  { "category": "Quadratic", "prompt": "Solve 3x^2 - 12x + 9 = 0", "expected": "x = 3, x = 1" },
+  { "category": "Quadratic", "prompt": "Solve 5x^2 + 6x + 1 = 0", "expected": "x = -0.2, x = -1" },
+  { "category": "Arithmetic", "prompt": "Calculate (17 * 24) + (89 * 89)", "expected": "8329" },
+  { "category": "Arithmetic", "prompt": "Calculate (1250 * 48) - (315 * 19)", "expected": "54015" },
+  { "category": "Arithmetic", "prompt": "Evaluate (450 / 15) + (18 * 27)", "expected": "516" },
+  { "category": "Arithmetic", "prompt": "Calculate 9876 * 5432", "expected": "53646432" },
+  { "category": "Linear", "prompt": "Solve 4x + 12 = 36", "expected": "x = 6" },
+  { "category": "Linear", "prompt": "Solve 7x - 19 = 30", "expected": "x = 7" }
+]
